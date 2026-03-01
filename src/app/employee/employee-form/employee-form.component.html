@@ -1,0 +1,35 @@
+<div class="form-container">
+  <h1>Add Employee</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="outline">
+      <mat-label>First Name</mat-label>
+      <input matInput formControlName="firstName" placeholder="John">
+      <mat-error *ngIf="form.get('firstName')?.hasError('required')">First name is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Last Name</mat-label>
+      <input matInput formControlName="lastName" placeholder="Doe">
+      <mat-error *ngIf="form.get('lastName')?.hasError('required')">Last name is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" placeholder="john.doe@company.com">
+      <mat-error *ngIf="form.get('email')?.hasError('required')">Email is required</mat-error>
+      <mat-error *ngIf="form.get('email')?.hasError('email')">Enter a valid email</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Department</mat-label>
+      <input matInput formControlName="department" placeholder="Engineering">
+      <mat-error *ngIf="form.get('department')?.hasError('required')">Department is required</mat-error>
+    </mat-form-field>
+
+    <div class="actions">
+      <button mat-raised-button type="button" routerLink="/employees">Cancel</button>
+      <button mat-raised-button color="primary" type="submit">Add Employee</button>
+    </div>
+  </form>
+</div>
